@@ -1,0 +1,30 @@
+{
+  "seed": 20260726,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0,
+  "warmup_ratio": 0.05,
+  "min_learning_rate_ratio": 0.1,
+  "max_length": 32768,
+  "max_slice_nums": 1,
+  "delegate_input_orthogonal_scale": 0.3,
+  "action_aux_weight": 4,
+  "focal_gamma": 2,
+  "tts_loss_weight": 1,
+  "epochs": 1,
+  "save_every_steps": 0,
+  "attention_implementation": "flash_attention_2",
+  "system_prompt_file": "../demo/sage_demo/prompts/frontend.txt",
+  "action_weights": {
+    "listen_weight": 1,
+    "speak_weight": 5,
+    "speak_boundary_weight": 10,
+    "delegate_weight": 30
+  },
+  "voice_token_weights": {
+    "delegate_payload_weight": 3,
+    "turn_eos_weight": 8,
+    "chunk_eos_weight": 2
+  }
+}

@@ -126,6 +126,25 @@ Enter the backend API key when prompted (or set `SAGE_BACKEND_API_KEY`). When `D
 
 See the [Demo guide](demo/README.md) for all configuration fields, multi-GPU workers, and remote access.
 
+## Supervised Fine-Tuning (SFT)
+
+From the repository root, use Python 3.12 and a CUDA-enabled PyTorch installation. Set `--model` to a complete local MiniCPM-o 4.5 or Sage-Interaction model directory, including its tokenizer, processor and TTS assets.
+
+```bash
+python -m pip install wheel ninja -r sft/requirements.txt
+python -m pip install flash-attn==2.8.3 --no-build-isolation
+torchrun --standalone --nproc-per-node=gpu sft/train.py \
+  --model models/minicpmo --data data/train.jsonl --output runs/sft
+```
+
+Supply your own UTF-8 JSONL manifest, with one example per line. Each example has a `modality` (`voice` or `video`) and a `schema` (`chat` or `duplex`).
+
+- **Chat** rows contain `user_content` and an `assistant_content` string.
+- **Duplex** rows contain an ordered `turns` list. Each turn has `user_content` and an `action` (`listen`, `speak` or `delegate`). Supply the reply text or serialized delegation JSON in `assistant_content` for `speak` and `delegate`. Use `tool_content_before` on the turn where a result arrives.
+- **Media and speech**. `user_content` is a list of strings, `{"audio": "segment.wav"}` or `{"image": "frame.png"}`, in input order. Paths are relative to the manifest. Prepare mono 16 kHz audio in one-second units and supply sampled video frames. Set `audio_chunk_index` on the voice turn at the utterance boundary. Optional row-level `tts_targets` entries provide a zero-based `turn_index` and a list of speech token IDs in `codes` for a complete reply.
+
+Set the learning rate, gradient accumulation and token weights in the [SFT configuration](sft/config.json). Each optimizer step needs a full gradient accumulation window across all processes. By default, the final checkpoint is written to `runs/sft/ckpt-<step>`.
+
 ## Demo
 
 ### Task Delegation

@@ -128,6 +128,25 @@ bash start_demo.sh --config config.local.json --gpu 0 --instances 1
 
 全部配置项、多 GPU 运行和远程访问方法见 [Demo 使用说明](demo/README_zh-CN.md)。
 
+## 监督微调（SFT）
+
+在仓库根目录执行以下命令，使用 Python 3.12 和支持 CUDA 的 PyTorch。`--model` 指向本地完整的 MiniCPM-o 4.5 或 Sage-Interaction 模型目录，包含 tokenizer、processor 和 TTS 资源。
+
+```bash
+python -m pip install wheel ninja -r sft/requirements.txt
+python -m pip install flash-attn==2.8.3 --no-build-isolation
+torchrun --standalone --nproc-per-node=gpu sft/train.py \
+  --model models/minicpmo --data data/train.jsonl --output runs/sft
+```
+
+准备自己的 UTF-8 JSONL 文件，每行一个样本。每个样本指定 `modality`（`voice` 或 `video`）和 `schema`（`chat` 或 `duplex`）。
+
+- **Chat** 样本包含 `user_content` 和字符串 `assistant_content`。
+- **Duplex** 样本包含按时间排列的 `turns`。每个 turn 指定 `user_content` 和 `action`（`listen`、`speak` 或 `delegate`）。对于 `speak` 和 `delegate`，将回复文本或序列化后的委托 JSON 写入 `assistant_content`。后台结果到达时，将其写入对应 turn 的 `tool_content_before`。
+- **音视频和语音目标**。`user_content` 是按输入顺序排列的列表，可包含文本、`{"audio": "segment.wav"}` 或 `{"image": "frame.png"}`。文件路径相对于 JSONL。音频按一秒切分为 16 kHz 单声道片段，视频提供采样后的帧。在用户话语结束的语音 turn 上设置 `audio_chunk_index`。如需训练语音输出，在样本的 `tts_targets` 中为完整回复提供从零开始的 `turn_index` 和语音 token ID 列表 `codes`。
+
+学习率、梯度累积和 token 权重见 [SFT 配置](sft/config.json)。样本数须足以让所有进程完成一次梯度累积。默认在训练结束时保存到 `runs/sft/ckpt-<step>`。
+
 ## Demo
 
 ### 任务委托
