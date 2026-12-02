@@ -631,26 +631,13 @@
   }
   #main.post article.content .hero-text > :last-child { margin-bottom: 0; }
   #main.post article.content .hero-text p { margin-bottom: 0; }
-  /* Text block on top (title + intro on the left, buttons on the right, level with the title),
-     then the overview illustration at the full 1080px content width so its labels stay legible. */
+  /* Text block on top (title, intro, then one full-width row of buttons), then the overview
+     illustration at the full 1080px content width so its labels stay legible. */
   #main.post article.content .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     padding: 56px 0 32px;
-  }
-  @media (min-width: 969px) {
-    #main.post article.content .hero-text {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: "title links" "dek dek";
-      column-gap: 56px;
-      row-gap: 18px;
-      align-items: end;
-    }
-    #main.post article.content .hero-text h1 { grid-area: title; }
-    #main.post article.content .hero-text .report-dek { grid-area: dek; align-self: start; }
-    #main.post article.content .hero-text .report-links { grid-area: links; margin: 0; }
   }
   #main.post article.content .technical-report-intro h1 {
     margin: 0;
@@ -702,6 +689,8 @@
   }
   #main.post article.content .report-links a:focus-visible { outline: 2px solid var(--sg-blue); outline-offset: 2px; }
   #main.post article.content .report-link-icon-modelscope { width: 22px; flex-basis: 22px; }
+  /* The arXiv logo is a wordmark (it reads "arXiv"), so the button shows it alone, without a label. */
+  #main.post article.content .report-link-icon-arxiv { width: auto; height: 22px; flex-basis: auto; }
   #main.post article.content .hero .technical-report-figure {
     width: auto;
     left: auto;
@@ -744,6 +733,34 @@
     width: min(100%, 880px);
     border-radius: 14px;
   }
+  /* ---------- Authors (kept in English in both languages) ---------- */
+  /* Same full-width alignment as the other section headings (#frontier, #demos-title, ...). */
+  #main.post article.content > h2#authors-title {
+    width: min(1080px, calc(100vw - 32px));
+    max-width: none;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #main.post article.content .authors-card {
+    padding: 22px 28px;
+    border: 1px solid var(--sg-line);
+    border-radius: 12px;
+    text-align: center;
+  }
+  #main.post article.content .authors-card .backmatter-copy { margin: 0; }
+  #main.post article.content .authors-names { line-height: 1.8; }
+  /* One group per line: co-first authors + project lead, then contributors, then corresponding authors. */
+  #main.post article.content .authors-line { display: block; }
+  #main.post article.content .authors-names sup,
+  #main.post article.content .authors-legend sup { font-size: .7em; margin-left: 1px; }
+  #main.post article.content .authors-affiliation {
+    margin-top: 14px !important;
+    padding-top: 14px;
+    border-top: 1px solid var(--sg-line);
+    font-weight: 600;
+  }
+  #main.post article.content .authors-legend { margin-top: 6px !important; color: var(--sg-muted); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -775,6 +792,8 @@
       <h1>Sage-Interaction</h1>
       <p class="report-dek" data-i18n="dek">An open-source duplex model built for real-time voice and video interaction with background task delegation.</p>
       <nav class="report-links" aria-label="Project links" data-i18n-attr="aria-label:project-links-label">
+        <a href="https://arxiv.org/abs/2612.02084" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv" data-i18n-attr="aria-label:link-arxiv"><img class="report-link-icon report-link-icon-arxiv" src="assets/arxiv-logo.svg" alt="arXiv"></a>
+        <a href="https://huggingface.co/papers/2612.02084" target="_blank" rel="noopener noreferrer"><img class="report-link-icon report-link-icon-huggingface" src="assets/hf-logo.png" alt=""><span>Daily Papers</span></a>
         <a class="is-primary" href="https://huggingface.co/internlm/Sage-Interaction" target="_blank" rel="noopener noreferrer"><img class="report-link-icon report-link-icon-huggingface" src="assets/hf-logo.png" alt=""><span data-i18n="link-model">Download model</span></a>
         <a href="https://github.com/InternLM/Sage-Interaction" target="_blank" rel="noopener noreferrer"><img class="report-link-icon report-link-icon-github" src="assets/github-mark-white.png" alt=""><span>GitHub</span></a>
         <a href="https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction" target="_blank" rel="noopener noreferrer"><img class="report-link-icon report-link-icon-modelscope" src="assets/modelscope-logo.png" alt=""><span>ModelScope</span></a>
@@ -1258,13 +1277,25 @@
 <!-- <p class="benchmark-results-note" data-i18n="video-note">OVOBench is omitted from this comparison. Best-per-row highlights apply to the displayed scores.</p> -->
 <h3 id="delegation-report" data-i18n="delegation-title">Delegation benchmarks</h3>
 <div class="report-narrative">
-  <p data-i18n="delegation-copy">On Daily Delegation, Sage-Interaction achieves 80.47 F1, the highest score in the supplied comparison, with 4.13/5 quality. On Time Speak it records 85.96 F1 at 1.019 s latency. GPT-2.1 has the highest F1 (90.61) and is slightly faster (0.921 s); Sage-Interaction's F1 is close to GPT-2.1-mini (83.33) while its latency is substantially lower than that model's 2.649 s. These results show effective delegation in daily interactions and responsive performance on timed speech tasks.</p>
+  <p data-i18n="delegation-copy">On Daily Delegation, Sage-Interaction achieves 80.47 F1, the highest score in the supplied comparison, with 4.13/5 quality. On Time Speak it records 85.96 F1 at 1.02 s latency. GPT-2.1 has the highest F1 (90.61) and is slightly faster (0.92 s); Sage-Interaction's F1 is close to GPT-2.1-mini (83.33) while its latency is substantially lower than that model's 2.65 s. These results show effective delegation in daily interactions and responsive performance on timed speech tasks.</p>
 
 </div>
 <script type="module">var e=new WeakSet;function t(){let t=Array.from(document.querySelectorAll(`.interaction-benchmark-bars-figure`)).filter(t=>!e.has(t));if(!t.length)return;let n=window.matchMedia&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;function r(e,t){return t>0?e.toFixed(t):String(Math.round(e))}function i(e,t){let n=r(e,t);if(e<=0)return[n];let i=Math.min(4,Math.floor(e)),a=e-i,o=[];for(let e=0;e<=i;e+=1){let n=r(a+e,t);o[o.length-1]!==n&&o.push(n)}return o[o.length-1]!==n&&o.push(n),o}function a(e){if(!e||e.dataset.valueRollerPrepared===`true`)return;let t=e.textContent.trim(),n=t.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!n)return;let r=n[1],a=n[2]||``,o=r.indexOf(`.`),s=o===-1?0:r.length-o-1,c=Number(r);if(!Number.isFinite(c))return;let l=i(c,s),u=document.createElement(`span`),d=document.createElement(`span`);if(u.className=`interaction-benchmark-bars-value-wheel`,u.setAttribute(`aria-hidden`,`true`),d.className=`interaction-benchmark-bars-value-strip`,d.style.transform=`translate3d(0, 0, 0)`,d.dataset.targetIndex=String(l.length-1),l.forEach(function(e){let t=document.createElement(`span`);t.className=`interaction-benchmark-bars-value-step`,t.textContent=e,d.appendChild(t)}),u.appendChild(d),e.textContent=``,e.setAttribute(`aria-label`,t),e.appendChild(u),a){let t=document.createElement(`sup`);t.setAttribute(`aria-hidden`,`true`),t.textContent=a,e.appendChild(t)}e.dataset.valueRollerPrepared=`true`}function o(e){Array.from(e.querySelectorAll(`.interaction-benchmark-bars-series-row`)).forEach(function(e,t){let n=t*45,r=e.querySelector(`.interaction-benchmark-bars-fill`),i=e.querySelector(`.interaction-benchmark-bars-value`);r&&r.style.setProperty(`--interaction-benchmark-bar-delay`,n+`ms`),i&&i.style.setProperty(`--interaction-benchmark-value-delay`,n+85+`ms`)})}function s(e){Array.from(e.querySelectorAll(`.interaction-benchmark-bars-value`)).forEach(a)}function c(e){Array.from(e.querySelectorAll(`.interaction-benchmark-bars-value-strip`)).forEach(function(e){let t=Number(e.dataset.targetIndex||0);e.style.transform=`translate3d(0, -`+t+`em, 0)`})}function l(e){Array.from(e.querySelectorAll(`.interaction-benchmark-bars-value-strip`)).forEach(function(e){let t=Number(e.dataset.targetIndex||0),n=e.closest(`.interaction-benchmark-bars-value`),r=n?n.style.getPropertyValue(`--interaction-benchmark-value-delay`):``;e.style.transitionDelay=r||`0ms`,e.style.transform=`translate3d(0, -`+t+`em, 0)`})}function u(e){!e||e.dataset.barChartAnimated===`true`||(e.dataset.barChartAnimated=`true`,o(e),s(e),e.classList.add(`is-bar-chart-visible`),e.classList.remove(`is-bar-chart-pending`),l(e))}if(t.forEach(function(t){e.add(t),o(t),s(t),n?(t.classList.add(`is-bar-chart-visible`),t.dataset.barChartAnimated=`true`,c(t)):t.classList.add(`is-bar-chart-pending`)}),n)return;if(!(`IntersectionObserver`in window)){t.forEach(u);return}let d=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(u(e.target),d.unobserve(e.target))})},{rootMargin:`0px 0px -18% 0px`,threshold:.18});t.forEach(function(e){d.observe(e)})}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,t,{once:!0}):t();</script>
 
 <section id="model-evaluation" aria-label="Model evaluation" data-i18n-attr="aria-label:model-evaluation">
   <iframe title="Model evaluation charts" data-i18n-attr="title:model-evaluation" scrolling="no"></iframe>
+</section>
+<h2 id="authors-title">Authors</h2>
+<section class="backmatter-section authors-section" aria-labelledby="authors-title">
+  <div class="authors-card">
+    <p class="backmatter-copy authors-names">
+      <span class="authors-line">Luxin Xu<sup>*</sup>, Zhiqiu Zhang<sup>*</sup>, Song Dai<sup>*</sup>, Futing Wang<sup>*</sup>, Yingpeng Ma<sup>*</sup>, Yun Luo<sup>†✉</sup>,</span>
+      <span class="authors-line">Yansong Shi, Haodi Lei, Changlian Ma, Yuhan Zhu, Xuyang Hu, Yang Yang, Qi Zhang,</span>
+      <span class="authors-line">Yafu Li<sup>✉</sup>, Tong Zhu<sup>✉</sup>, Limin Wang<sup>✉</sup>, Yu Cheng<sup>✉</sup></span>
+    </p>
+    <p class="backmatter-copy authors-affiliation">Sage-Interaction Team, Shanghai AI Lab</p>
+    <p class="backmatter-copy authors-legend"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Project lead &nbsp; <sup>✉</sup> Corresponding author</p>
+  </div>
 </section>
 <h2 id="acknowledgments-title" data-i18n="acknowledgments-title">Acknowledgments</h2>
 <section class="backmatter-section" aria-labelledby="acknowledgments-title">
@@ -1275,10 +1306,13 @@
 <section class="backmatter-section" aria-labelledby="citation-title">
   <div class="citation-block">
     <pre><code id="sage-citation">@misc{sage_interaction,
-  title = {Sage-Interaction: An Omni Interaction Model with Agentic Task Delegation},
-  author= {Sage-Interaction Team},
-  year = {2026},
-  url = {https://github.com/InternLM/Sage-Interaction}
+  title         = {Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation},
+  author        = {Luxin Xu and Zhiqiu Zhang and Song Dai and Futing Wang and Yingpeng Ma and Yun Luo and Yansong Shi and Haodi Lei and Changlian Ma and Yuhan Zhu and Xuyang Hu and Yang Yang and Qi Zhang and Yafu Li and Tong Zhu and Limin Wang and Yu Cheng},
+  year          = {2026},
+  eprint        = {2612.02084},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.02084}
 }</code></pre>
   </div>
 </section>
@@ -1295,6 +1329,7 @@
       "code-label": "GitHub 代码仓库",
       "project-links-label": "项目链接",
       "link-model": "下载模型",
+      "link-arxiv": "arXiv 论文",
       "affiliations-label": "合作机构",
       "ai-lab-alt": "上海人工智能实验室",
       "shanghai-alt": "上海交通大学",
@@ -1348,7 +1383,7 @@
       "video-highlights": "视频基准测试结果标注说明",
       "video-note": "本对比未列出 OVOBench。每项最高分的标注仅针对图中所示结果。",
       "delegation-title": "任务委托测试",
-      "delegation-copy": "在 Daily Delegation 上，Sage-Interaction 的 F1 为 80.47，在所提供的对比中最高，质量得分为 4.13/5。在 Time Speak 上，F1 为 85.96，延迟为 1.019 秒；GPT-2.1 的 F1 最高（90.61），延迟也略低（0.921 秒）。Sage-Interaction 的 F1 接近 GPT-2.1-mini（83.33），且延迟明显低于该模型（2.649 秒）。这些结果显示，模型在日常交互任务委托和定时响应中均有较强表现。",
+      "delegation-copy": "在 Daily Delegation 上，Sage-Interaction 的 F1 为 80.47，在所提供的对比中最高，质量得分为 4.13/5。在 Time Speak 上，F1 为 85.96，延迟为 1.02 秒；GPT-2.1 的 F1 最高（90.61），延迟也略低（0.92 秒）。Sage-Interaction 的 F1 接近 GPT-2.1-mini（83.33），且延迟明显低于该模型（2.65 秒）。这些结果显示，模型在日常交互任务委托和定时响应中均有较强表现。",
       "scope-title": "评测范围",
       "scope-copy": "本报告沿用页面中的基准测试图表和表格。破折号表示当前对比未提供该项分数，并不代表零分。9B 参数量来自所提供的模型说明，基准测试材料本身未注明此信息。评测样本量、模型版本和推理设置也未提供，因此这里只作描述性呈现，不对统计显著性作出结论。",
       "model-evaluation": "模型评测",

@@ -6,6 +6,7 @@
 
 全双工交互，异步任务执行。
 
+[📄 论文](https://arxiv.org/abs/2612.02084) •
 [🌐 项目主页](https://internlm.github.io/Sage-Interaction/) •
 [🤗 Hugging Face](https://huggingface.co/internlm/Sage-Interaction) •
 [<img src="assets/modelscope-logo.png" height="14" alt="" /> ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction) •
@@ -35,7 +36,7 @@
 
 ## 最新动态
 
-- **[2026-12-02]** [Sage-Interaction 论文](https://arxiv.org/pdf/2612.02084)已在 arXiv 发布，[监督微调（SFT）训练代码](sft/)同步开源。
+- **[2026-12-02]** 📄 发布 [Sage-Interaction 论文](https://arxiv.org/abs/2612.02084)和 [SFT 代码](sft/)。
 - **[2026-11-23]** 🎉 发布 **Sage-Interaction**：具备智能体任务委托能力的 9B 全模态交互模型。模型权重已在 [Hugging Face](https://huggingface.co/internlm/Sage-Interaction) 和 [ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction) 开放，并同步提供[实时语音 Demo](demo/README_zh-CN.md)。
 
 ## 简介
@@ -79,10 +80,10 @@ Sage-Interaction 在 **FD-Bench v1.5 上的平均得分为 80.73**，在参与�
 
 ### 任务委托与定时提醒
 
-Sage-Interaction 在 **Daily Delegation 上取得 80.47 F1**，在参与对比的模型中排名第一，回答质量为 **4.13/5**。在 **Time Speak** 上，模型取得 **85.96 F1**，提醒时延为 **1.019 秒**。这两项评测分别考察日常交互中的任务委托和定时响应能力。
+Sage-Interaction 在 **Daily Delegation 上取得 80.47 F1**，在参与对比的模型中排名第一，回答质量为 **4.13/5**。在 **Time Speak** 上，模型取得 **85.96 F1**，提醒时延为 **1.02 秒**。这两项评测分别考察日常交互中的任务委托和定时响应能力。
 
 <p align="center">
-  <img src="assets/task-delegation.png" alt="Daily Delegation 与 Time Speak 对比结果。Sage-Interaction 的 F1 分别为 80.47 和 85.96，Time Speak 时延为 1.019 秒。" width="100%" />
+  <img src="assets/task-delegation.png" alt="Daily Delegation 与 Time Speak 对比结果。Sage-Interaction 的 F1 分别为 80.47 和 85.96，Time Speak 时延为 1.02 秒。" width="100%" />
 </p>
 
 ### 流式视频理解与主动响应
@@ -170,9 +171,12 @@ https://github.com/user-attachments/assets/5c4da4f5-a9a6-40ce-aa26-0f734e18f8bc
 
 ```bibtex
 @misc{sage_interaction,
-  title = {Sage-Interaction: An Omni Interaction Model with Agentic Task Delegation},
-  author= {Sage-Interaction Team},
-  year = {2026},
-  url = {https://github.com/InternLM/Sage-Interaction}
+  title         = {Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation},
+  author        = {Luxin Xu and Zhiqiu Zhang and Song Dai and Futing Wang and Yingpeng Ma and Yun Luo and Yansong Shi and Haodi Lei and Changlian Ma and Yuhan Zhu and Xuyang Hu and Yang Yang and Qi Zhang and Yafu Li and Tong Zhu and Limin Wang and Yu Cheng},
+  year          = {2026},
+  eprint        = {2612.02084},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.02084}
 }
 ```

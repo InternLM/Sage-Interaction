@@ -4,6 +4,7 @@
 
 **An Omni Interaction Model with Agentic Task Delegation**
 
+[📄 Paper](https://arxiv.org/abs/2612.02084) •
 [🌐 Project Page](https://internlm.github.io/Sage-Interaction/) •
 [🤗 Hugging Face](https://huggingface.co/internlm/Sage-Interaction) •
 [<img src="assets/modelscope-logo.png" height="14" alt="" /> ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction) •
@@ -33,7 +34,7 @@
 
 ## News
 
-- **[2026-12-02]** We released the [Sage-Interaction paper on arXiv](https://arxiv.org/pdf/2612.02084) and the [supervised fine-tuning (SFT) code](sft/).
+- **[2026-12-02]** 📄 We released the [Sage-Interaction paper](https://arxiv.org/abs/2612.02084) and the [SFT code](sft/).
 - **[2026-11-23]** 🎉 We release **Sage-Interaction**, a 9B omni interaction model with agentic task delegation. Weights are available on [Hugging Face](https://huggingface.co/internlm/Sage-Interaction) and [ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction), together with a [real-time voice demo](demo/README.md).
 
 ## Introduction
@@ -77,10 +78,10 @@ On FD-Bench v1.5, Sage-Interaction scores **83.00** for responding to user inter
 
 ### Task Delegation and Timed Reminders
 
-Sage-Interaction achieves **80.47 F1 on Daily Delegation**, the highest among the compared models, with **4.13/5 response quality**. On **Time Speak**, it reaches **85.96 F1** with **1.019 s reminder latency**. These tasks evaluate delegation during everyday interactions and the ability to deliver a timed response.
+Sage-Interaction achieves **80.47 F1 on Daily Delegation**, the highest among the compared models, with **4.13/5 response quality**. On **Time Speak**, it reaches **85.96 F1** with **1.02 s reminder latency**. These tasks evaluate delegation during everyday interactions and the ability to deliver a timed response.
 
 <p align="center">
-  <img src="assets/task-delegation.png" alt="Daily Delegation and Time Speak results. Sage-Interaction achieves 80.47 and 85.96 F1, respectively, with 1.019 seconds Time Speak latency." width="100%" />
+  <img src="assets/task-delegation.png" alt="Daily Delegation and Time Speak results. Sage-Interaction achieves 80.47 and 85.96 F1, respectively, with 1.02 seconds Time Speak latency." width="100%" />
 </p>
 
 ### Streaming Video Understanding and Proactive Response
@@ -168,9 +169,12 @@ If you find Sage-Interaction useful in your research, please consider citing:
 
 ```bibtex
 @misc{sage_interaction,
-  title = {Sage-Interaction: An Omni Interaction Model with Agentic Task Delegation},
-  author= {Sage-Interaction Team},
-  year = {2026},
-  url = {https://github.com/InternLM/Sage-Interaction}
+  title         = {Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation},
+  author        = {Luxin Xu and Zhiqiu Zhang and Song Dai and Futing Wang and Yingpeng Ma and Yun Luo and Yansong Shi and Haodi Lei and Changlian Ma and Yuhan Zhu and Xuyang Hu and Yang Yang and Qi Zhang and Yafu Li and Tong Zhu and Limin Wang and Yu Cheng},
+  year          = {2026},
+  eprint        = {2612.02084},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.02084}
 }
 ```
