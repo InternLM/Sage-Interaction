@@ -33,6 +33,7 @@
 
 ## News
 
+- **[2026-12-02]** We released the [Sage-Interaction paper on arXiv](https://arxiv.org/pdf/2612.02084) and the [supervised fine-tuning (SFT) code](sft/).
 - **[2026-11-23]** 🎉 We release **Sage-Interaction**, a 9B omni interaction model with agentic task delegation. Weights are available on [Hugging Face](https://huggingface.co/internlm/Sage-Interaction) and [ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction), together with a [real-time voice demo](demo/README.md).
 
 ## Introduction

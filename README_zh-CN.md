@@ -35,6 +35,7 @@
 
 ## 最新动态
 
+- **[2026-12-02]** [Sage-Interaction 论文](https://arxiv.org/pdf/2612.02084)已在 arXiv 发布，[监督微调（SFT）训练代码](sft/)同步开源。
 - **[2026-11-23]** 🎉 发布 **Sage-Interaction**：具备智能体任务委托能力的 9B 全模态交互模型。模型权重已在 [Hugging Face](https://huggingface.co/internlm/Sage-Interaction) 和 [ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/Sage-Interaction) 开放，并同步提供[实时语音 Demo](demo/README_zh-CN.md)。
 
 ## 简介
